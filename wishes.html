@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ahila! 🎉</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    @import url('https://googleapis.com');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #8ec5fc 100%);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+
+    /* Floating Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 65px;
+      border-radius: 50%;
+      opacity: 0.85;
+      animation: floatUp 10s infinite ease-in;
+      z-index: 1;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* Gift Box Screen */
+    #gift-screen {
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    #gift-screen:hover {
+      transform: scale(1.08);
+    }
+    .gift-emoji {
+      font-size: 6rem;
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+    }
+    .tap-text {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px 22px;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Wish Card */
+    #wish-card {
+      display: none;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+      line-height: 1.2;
+    }
+
+    .cake {
+      font-size: 4rem;
+      margin: 10px 0;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 15px 0 25px;
+      color: #fff;
+    }
+
+    .btn {
+      background: #fff;
+      color: #ff5e7e;
+      border: none;
+      padding: 12px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #fff5f7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Gift Box -->
+  <div id="gift-screen" onclick="openGift()">
+    <div class="gift-emoji">🎁</div>
+    <div class="tap-text">Tap to Open Your Surprise, Ahila!</div>
+  </div>
+
+  <!-- Hidden Birthday Card -->
+  <div id="wish-card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday, Ahila!</h1>
+    <p class="message">
+      Wishing you a day filled with happiness, laughter, and unforgettable moments. May all your dreams come true in the year ahead! 🎉✨
+    </p>
+    <button class="btn" onclick="launchConfetti()">Celebrate Again! 🎊</button>
+  </div>
+
+  <script>
+    // Generate floating balloons
+    const colors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ffffff'];
+    for (let i = 0; i < 18; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      balloon.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(balloon);
+    }
+
+    // Confetti burst
+    function launchConfetti() {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // Synthesize Happy Birthday melody using Web Audio API
+    function playBirthdayTune() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const notes = [
+        [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
+        [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0],
+        [261.63, 0.3], [261.63, 0.3], [523.25, 0.6], [440.00, 0.6], [349.23, 0.6], [329.63, 0.6], [293.66, 1.0],
+        [466.16, 0.3], [466.16, 0.3], [440.00, 0.6], [349.23, 0.6], [392.00, 0.6], [349.23, 1.2]
+      ];
+      let time = ctx.currentTime + 0.1;
+      notes.forEach(([freq, dur]) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.15, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(time);
+        osc.stop(time + dur);
+        time += dur + 0.05;
+      });
+    }
+
+    // Open gift box action
+    function openGift() {
+      document.getElementById('gift-screen').style.display = 'none';
+      document.getElementById('wish-card').style.display = 'block';
+      launchConfetti();
+      playBirthdayTune();
+    }
+  </script>
+</body>
+</html>
